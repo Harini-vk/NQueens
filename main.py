@@ -1,4 +1,4 @@
-
+import os
 from nicegui import ui
 from game_logic import NQueensGame
 
@@ -751,6 +751,7 @@ render()
 
 ui.run(
     title="N-Queens Challenge",
-    port=8080,
-    reload=True
+    host="0.0.0.0",
+    port=int(os.environ.get("PORT", 8080)),
+    reload=False
 )
